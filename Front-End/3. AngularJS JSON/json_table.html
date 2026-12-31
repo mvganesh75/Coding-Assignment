@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="jsonTableApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS JSON Table with $index, $odd, $even</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; width: 100%; max-width: 720px; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #2c3e50; color: #fff; cursor: pointer; }
+    .even-row { background-color: #f9f9f9; }
+    .odd-row { background-color: #eaf2f8; }
+    .note { font-size: 0.9rem; color: #555; margin-top: 0.5rem; }
+  </style>
+</head>
+<body ng-controller="JsonTableCtrl">
+  <h2>Employees Table (Sorted with <code>orderBy</code>)</h2>
+  <p>Click any column header to sort, or filter by text:
+    <input type="text" ng-model="searchText" placeholder="Filter employees...">
+  </p>
+  <p class="note">Data Source: {{ dataSource }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th># ($index)</th>
+        <th>Row Parity ($odd / $even)</th>
+        <th ng-click="sortBy('id')">ID</th>
+        <th ng-click="sortBy('name')">Name</th>
+        <th ng-click="sortBy('department')">Department</th>
+        <th ng-click="sortBy('salary')">Salary</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="emp in employees | filter:searchText | orderBy:sortField:reverseSort"
+          ng-class="{ 'even-row': $even, 'odd-row': $odd }">
+        <td>{{ $index + 1 }}</td>
+        <td>{{ $even ? 'Even ($even)' : 'Odd ($odd)' }}</td>
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.salary | currency:'INR ' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    var app = angular.module("jsonTableApp", []);
+
+    app.controller("JsonTableCtrl", function ($scope, $http) {
+      $scope.sortField = "name";
+      $scope.reverseSort = false;
+
+      var fallbackData = [
+        { id: 101, name: "Aarav Mehta", department: "Engineering", salary: 72000 },
+        { id: 102, name: "Diya Nair", department: "QA", salary: 58000 },
+        { id: 103, name: "Kabir Verma", department: "DevOps", salary: 81000 },
+        { id: 104, name: "Sneha Rao", department: "Design", salary: 64000 },
+        { id: 105, name: "Vikram Iyer", department: "Engineering", salary: 76000 }
+      ];
+
+      $http.get("employees.json").then(
+        function (response) {
+          $scope.employees = response.data;
+          $scope.dataSource = "Loaded from employees.json via $http.get()";
+        },
+        function () {
+          $scope.employees = fallbackData;
+          $scope.dataSource = "Using inline fallback JSON (open via HTTP server to load employees.json directly)";
+        }
+      );
+
+      $scope.sortBy = function (field) {
+        if ($scope.sortField === field) {
+          $scope.reverseSort = !$scope.reverseSort;
+        } else {
+          $scope.sortField = field;
+          $scope.reverseSort = false;
+        }
+      };
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="scopeApp">
+<head>
+  <meta charset="UTF-8">
+  <title>$scope and $rootScope Demo</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .box { border: 1px solid #ccc; padding: 1rem; margin-bottom: 1rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h2>$rootScope vs $scope</h2>
+  <p><strong>Global App Name ($rootScope):</strong> {{ appName }}</p>
+
+  <div class="box" ng-controller="FirstCtrl">
+    <h3>First Controller</h3>
+    <p>Controller-specific message ($scope): {{ message }}</p>
+    <p>Shared ($rootScope): {{ appName }}</p>
+  </div>
+
+  <div class="box" ng-controller="SecondCtrl">
+    <h3>Second Controller</h3>
+    <p>Controller-specific message ($scope): {{ message }}</p>
+    <p>Shared ($rootScope): {{ appName }}</p>
+  </div>
+
+  <script>
+    var app = angular.module("scopeApp", []);
+
+    app.run(function ($rootScope) {
+      $rootScope.appName = "JALA Academy Portal";
+    });
+
+    app.controller("FirstCtrl", function ($scope) {
+      $scope.message = "Hello from FirstCtrl";
+    });
+
+    app.controller("SecondCtrl", function ($scope) {
+      $scope.message = "Hello from SecondCtrl";
+    });
+  </script>
+</body>
+</html>

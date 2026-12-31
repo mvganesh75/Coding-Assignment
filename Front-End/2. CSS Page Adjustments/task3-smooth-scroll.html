@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Page Adjustments - Smooth Scroll</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: linear-gradient(180deg, #eff6ff 0%, #f0fdf4 100%);
+      color: #1e293b;
+    }
+    .nav-btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .nav-btn:hover {
+      background: #1d4ed8;
+    }
+    .tall-section {
+      height: 1500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div id="top">
+    <h1>Task 3: Smooth Scrolling Page</h1>
+    <p><code>html { scroll-behavior: smooth; }</code> enables smooth animated scrolling between anchor links.</p>
+    <a class="nav-btn" href="#bottom">Click to go to bottom of page &darr;</a>
+  </div>
+
+  <div class="tall-section">
+    Long scrollable content area...
+  </div>
+
+  <div id="bottom">
+    <h2>Bottom of Page</h2>
+    <a class="nav-btn" href="#top">Click to go to top of page &uarr;</a>
+  </div>
+</body>
+</html>

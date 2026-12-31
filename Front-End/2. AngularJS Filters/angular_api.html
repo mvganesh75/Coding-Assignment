@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="apiApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS Global API: lowercase &amp; uppercase</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .note { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 0.75rem; margin-top: 1rem; }
+  </style>
+</head>
+<body ng-controller="ApiCtrl">
+  <h2>AngularJS Global API: <code>angular.lowercase()</code> &amp; <code>angular.uppercase()</code></h2>
+
+  <p>Input Text: <input type="text" ng-model="text" ng-change="transform()"></p>
+  <p><strong>Lowercase:</strong> {{ lowerText }}</p>
+  <p><strong>Uppercase:</strong> {{ upperText }}</p>
+
+  <div class="note">
+    <strong>Version Note:</strong> <code>angular.lowercase()</code> and <code>angular.uppercase()</code> were built-in AngularJS APIs in 1.0–1.6 and were removed in AngularJS 1.7+. This demo uses them if present and falls back to native <code>String.prototype.toLowerCase()</code> / <code>toUpperCase()</code> on AngularJS 1.8.2.
+  </div>
+
+  <script>
+    var app = angular.module("apiApp", []);
+
+    app.controller("ApiCtrl", function ($scope) {
+      $scope.text = "JALA Academy AngularJS";
+
+      $scope.transform = function () {
+        var val = String($scope.text || "");
+        $scope.lowerText = typeof angular.lowercase === "function"
+          ? angular.lowercase(val)
+          : val.toLowerCase();
+        $scope.upperText = typeof angular.uppercase === "function"
+          ? angular.uppercase(val)
+          : val.toUpperCase();
+      };
+
+      $scope.transform();
+    });
+  </script>
+</body>
+</html>

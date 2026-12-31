@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Basics - 4 Border Styles</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .multi-border-box {
+      padding: 28px;
+      background-color: #f8fafc;
+      /* Different width, style, and color on each of the 4 sides */
+      border-top: 6px solid #2563eb;
+      border-right: 8px dashed #16a34a;
+      border-bottom: 10px double #dc2626;
+      border-left: 8px dotted #9333ea;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Task 3: 4 Different Border Widths, Styles &amp; Colors</h1>
+    <div class="multi-border-box">
+      <p><strong>Top:</strong> 6px solid blue (<code>#2563eb</code>)</p>
+      <p><strong>Right:</strong> 8px dashed green (<code>#16a34a</code>)</p>
+      <p><strong>Bottom:</strong> 10px double red (<code>#dc2626</code>)</p>
+      <p><strong>Left:</strong> 8px dotted purple (<code>#9333ea</code>)</p>
+    </div>
+  </div>
+</body>
+</html>

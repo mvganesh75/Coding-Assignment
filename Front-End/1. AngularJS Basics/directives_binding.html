@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" ng-app>
+<head>
+  <meta charset="UTF-8">
+  <title>ng-model, ng-init, ng-repeat and ng-include</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .card { padding: 0.75rem; background: #f8f9fa; border: 1px solid #ddd; margin-top: 1rem; }
+  </style>
+</head>
+<body ng-init="course='AngularJS'; topics=['Expressions', 'Directives', 'Controllers', 'Scopes']">
+  <h2>Two-Way Data Binding &amp; Built-in Directives</h2>
+
+  <p>
+    <label>Course Name (<code>ng-model</code>):
+      <input type="text" ng-model="course">
+    </label>
+  </p>
+  <p>You are learning: <strong>{{ course }}</strong></p>
+
+  <h3>Topics (<code>ng-repeat</code>)</h3>
+  <ul>
+    <li ng-repeat="topic in topics">{{ $index + 1 }}. {{ topic }}</li>
+  </ul>
+
+  <h3>Included Template (<code>ng-include</code>)</h3>
+  <div ng-include="'included_snippet.html'"></div>
+
+  <script type="text/ng-template" id="included_snippet.html">
+    <div class="card">
+      <strong>Included Partial:</strong> Currently viewing <em>{{ course }}</em> with {{ topics.length }} topics.
+    </div>
+  </script>
+</body>
+</html>

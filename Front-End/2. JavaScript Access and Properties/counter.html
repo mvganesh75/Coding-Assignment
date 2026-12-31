@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Counter</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .count-box { font-size: 2rem; font-weight: bold; margin: 1rem 0; }
+    button { padding: 0.6rem 1.2rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Counter</h2>
+  <div class="count-box" id="counterValue">0</div>
+  <button id="countBtn">Count</button>
+
+  <script>
+    let count = 0;
+    const display = document.getElementById("counterValue");
+    const button = document.getElementById("countBtn");
+
+    button.addEventListener("click", function () {
+      count += 1;
+      display.textContent = count;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="selectApp">
+<head>
+  <meta charset="UTF-8">
+  <title>ng-options vs ng-repeat in &lt;select&gt;</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; max-width: 680px; }
+    .box { border: 1px solid #ccc; padding: 1rem; margin-bottom: 1rem; border-radius: 4px; }
+    select { padding: 0.4rem; min-width: 200px; }
+  </style>
+</head>
+<body ng-controller="SelectCtrl">
+  <h2><code>ng-options</code> vs <code>ng-repeat</code></h2>
+
+  <div class="box">
+    <h3>1. Using <code>ng-options</code></h3>
+    <select ng-model="selectedWithOptions"
+            ng-options="c.name for c in courses track by c.id">
+      <option value="">-- Choose a course --</option>
+    </select>
+    <p>Bound Model Value: <code>{{ selectedWithOptions | json }}</code></p>
+    <p><em>Notice: <code>ng-options</code> binds the full JavaScript object!</em></p>
+  </div>
+
+  <div class="box">
+    <h3>2. Using <code>ng-repeat</code></h3>
+    <select ng-model="selectedWithRepeat">
+      <option value="">-- Choose a course --</option>
+      <option ng-repeat="c in courses" value="{{ c.id }}">{{ c.name }}</option>
+    </select>
+    <p>Bound Model Value: <code>{{ selectedWithRepeat | json }}</code></p>
+    <p><em>Notice: <code>ng-repeat</code> only binds a string value (the <code>value</code> attribute).</em></p>
+  </div>
+
+  <script>
+    var app = angular.module("selectApp", []);
+
+    app.controller("SelectCtrl", function ($scope) {
+      $scope.courses = [
+        { id: 1, name: "JavaScript" },
+        { id: 2, name: "AngularJS" },
+        { id: 3, name: "Node.js" }
+      ];
+    });
+  </script>
+</body>
+</html>

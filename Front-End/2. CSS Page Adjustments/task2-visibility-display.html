@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Page Adjustments - Visibility &amp; Display</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f1f5f9;
+      padding: 24px;
+      color: #1e293b;
+    }
+    .card {
+      max-width: 860px;
+      margin: 0 auto 20px;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .box {
+      padding: 10px 14px;
+      margin: 6px;
+      border-radius: 6px;
+      background: #dbeafe;
+      border: 1px solid #2563eb;
+    }
+    .vis-visible { visibility: visible; }
+    .vis-hidden { visibility: hidden; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #64748b; padding: 8px; }
+    .row-collapse { visibility: collapse; background: #fee2e2; }
+
+    .disp-none { display: none; }
+    .disp-inline { display: inline; background: #dcfce7; border-color: #16a34a; }
+    .disp-block { display: block; background: #fef9c3; border-color: #ca8a04; }
+    .disp-contents { display: contents; }
+    .disp-list-item { display: list-item; margin-left: 24px; background: #f3e8ff; border-color: #9333ea; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Task 2: Visibility &amp; Display Properties</h1>
+    <h2>1. <code>visibility</code> (visible, hidden, collapse)</h2>
+    <div class="box vis-visible"><code>visibility: visible</code> — Normal visible element.</div>
+    <div class="box vis-hidden"><code>visibility: hidden</code> — Invisible, but still occupies layout space!</div>
+    <div class="box vis-visible">Element after <code>visibility: hidden</code> (notice the blank gap above).</div>
+
+    <table>
+      <tr><th>Row</th><th>Note</th></tr>
+      <tr><td>Row 1</td><td>Visible row</td></tr>
+      <tr class="row-collapse"><td>Row 2</td><td><code>visibility: collapse</code> (collapsed in table)</td></tr>
+      <tr><td>Row 3</td><td>Visible row</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. <code>display</code> (none, inline, block, contents, list-item)</h2>
+    <div class="box disp-none"><code>display: none</code> — Completely removed from layout.</div>
+    <span class="box disp-inline"><code>display: inline</code> (A)</span>
+    <span class="box disp-inline"><code>display: inline</code> (B)</span>
+    <span class="box disp-block"><code>display: block</code> — Forces a new line and full width.</span>
+    <div class="disp-contents">
+      <div class="box">Child inside <code>display: contents</code> (wrapper box disappears, child remains).</div>
+    </div>
+    <div class="box disp-list-item"><code>display: list-item</code> — Behaves like an &lt;li&gt; with a bullet marker.</div>
+  </div>
+</body>
+</html>

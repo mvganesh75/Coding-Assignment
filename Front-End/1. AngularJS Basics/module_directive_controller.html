@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="myApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS External Module, Directive &amp; Controller</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+  </style>
+</head>
+<body ng-controller="MainController">
+  <h2>{{ title }}</h2>
+  <p>Edit Name: <input type="text" ng-model="studentName"></p>
+  <welcome-banner></welcome-banner>
+</body>
+</html>

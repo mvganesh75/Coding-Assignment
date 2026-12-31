@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Page Adjustments - Padding vs Margin</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f1f5f9;
+      padding: 24px;
+      color: #1e293b;
+    }
+    .wrapper {
+      background: #cbd5e1;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .box-a {
+      background: #2563eb;
+      color: #ffffff;
+      padding: 30px;      /* Space INSIDE the border */
+      margin: 10px;       /* Space OUTSIDE the border */
+      border: 4px solid #0f172a;
+    }
+    .box-b {
+      background: #0f766e;
+      color: #ffffff;
+      padding: 8px 40px;  /* 8px top/bottom, 40px left/right */
+      margin: 40px 10px;  /* 40px top/bottom, 10px left/right */
+      border: 4px solid #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <h1>Task 4: Padding vs Margin</h1>
+  <p><strong>Padding</strong> creates space <em>inside</em> the element's border (showing the element's background). <strong>Margin</strong> creates transparent space <em>outside</em> the border, separating elements.</p>
+
+  <div class="wrapper">
+    <div class="box-a">Box A: <code>padding: 30px; margin: 10px;</code></div>
+    <div class="box-b">Box B: <code>padding: 8px 40px; margin: 40px 10px;</code></div>
+  </div>
+</body>
+</html>

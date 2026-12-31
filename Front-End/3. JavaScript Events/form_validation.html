@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Empty Field Validation</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .error { color: #c0392b; margin-top: 0.5rem; }
+    .success { color: #27ae60; margin-top: 0.5rem; }
+    input { padding: 0.4rem; width: 220px; }
+    button { padding: 0.45rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>JavaScript Form Validation</h2>
+  <form id="userForm" novalidate>
+    <label for="username">Username:</label>
+    <input type="text" id="username" placeholder="Enter your username">
+    <button type="submit">Submit</button>
+    <div id="feedback"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById("userForm");
+    const usernameInput = document.getElementById("username");
+    const feedback = document.getElementById("feedback");
+
+    form.addEventListener("submit", function (event) {
+      const value = usernameInput.value.trim();
+      if (value === "") {
+        event.preventDefault();
+        feedback.textContent = "Error: Text box must not be empty!";
+        feedback.className = "error";
+        usernameInput.focus();
+      } else {
+        event.preventDefault();
+        feedback.textContent = "Success! Submitted username: " + value;
+        feedback.className = "success";
+      }
+    });
+  </script>
+</body>
+</html>

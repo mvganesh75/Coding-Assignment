@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="routeApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS Routing with ngRoute &amp; $routeProvider</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; max-width: 640px; }
+    nav a {
+      display: inline-block;
+      margin-right: 0.75rem;
+      padding: 0.4rem 0.8rem;
+      background: #2b6cb0;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .view-box { margin-top: 1.25rem; padding: 1rem; border: 1px solid #cbd5e0; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h2>AngularJS Routing (<code>ngRoute</code> &amp; <code>$routeProvider</code>)</h2>
+
+  <nav>
+    <a href="#!/">Home</a>
+    <a href="#!/courses">Courses</a>
+    <a href="#!/contact">Contact</a>
+    <a href="#!/unknown">Unknown Route (otherwise)</a>
+  </nav>
+
+  <div class="view-box" ng-view></div>
+
+  <script>
+    var app = angular.module("routeApp", ["ngRoute"]);
+
+    app.config(function ($routeProvider) {
+      $routeProvider
+        .when("/", {
+          template: "<h3>Home Page</h3><p>Welcome to the AngularJS Single Page Application!</p>"
+        })
+        .when("/courses", {
+          template: "<h3>Courses Page</h3><ul><li>JavaScript</li><li>AngularJS</li><li>MERN Stack</li></ul>"
+        })
+        .when("/contact", {
+          template: "<h3>Contact Page</h3><p>Reach us at support@jalaacademy.example</p>"
+        })
+        .otherwise({
+          redirectTo: "/"
+        });
+    });
+  </script>
+</body>
+</html>

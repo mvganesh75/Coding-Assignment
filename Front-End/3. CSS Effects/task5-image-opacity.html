@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Effects - Image Opacity</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f1f5f9;
+      padding: 24px;
+      color: #1e293b;
+    }
+    .row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    figure {
+      margin: 0;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    img {
+      display: block;
+      border-radius: 6px;
+      transition: opacity 0.3s ease;
+    }
+    .op-100 { opacity: 1; }
+    .op-50 { opacity: 0.5; }
+    .op-25 { opacity: 0.25; }
+    .op-hover { opacity: 0.45; cursor: pointer; }
+    .op-hover:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+  <h1>Task 5: Adding Opacity to an Image</h1>
+  <div class="row">
+    <figure>
+      <img class="op-100" alt="Opacity 1.0" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='120'><rect width='180' height='120' fill='%232563eb'/><text x='90' y='65' text-anchor='middle' fill='white' font-family='sans-serif' font-size='16'>opacity: 1.0</text></svg>" />
+      <figcaption>opacity: 1.0</figcaption>
+    </figure>
+    <figure>
+      <img class="op-50" alt="Opacity 0.5" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='120'><rect width='180' height='120' fill='%232563eb'/><text x='90' y='65' text-anchor='middle' fill='white' font-family='sans-serif' font-size='16'>opacity: 0.5</text></svg>" />
+      <figcaption>opacity: 0.5</figcaption>
+    </figure>
+    <figure>
+      <img class="op-25" alt="Opacity 0.25" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='120'><rect width='180' height='120' fill='%232563eb'/><text x='90' y='65' text-anchor='middle' fill='white' font-family='sans-serif' font-size='16'>opacity: 0.25</text></svg>" />
+      <figcaption>opacity: 0.25</figcaption>
+    </figure>
+    <figure>
+      <img class="op-hover" alt="Hover Opacity" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='120'><rect width='180' height='120' fill='%230f766e'/><text x='90' y='65' text-anchor='middle' fill='white' font-family='sans-serif' font-size='16'>Hover Me</text></svg>" />
+      <figcaption>0.45 &rarr; 1.0 on hover</figcaption>
+    </figure>
+  </div>
+</body>
+</html>

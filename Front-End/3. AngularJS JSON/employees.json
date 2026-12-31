@@ -1,0 +1,7 @@
+[
+  { "id": 101, "name": "Aarav Mehta", "department": "Engineering", "salary": 72000 },
+  { "id": 102, "name": "Diya Nair", "department": "QA", "salary": 58000 },
+  { "id": 103, "name": "Kabir Verma", "department": "DevOps", "salary": 81000 },
+  { "id": 104, "name": "Sneha Rao", "department": "Design", "salary": 64000 },
+  { "id": 105, "name": "Vikram Iyer", "department": "Engineering", "salary": 76000 }
+]

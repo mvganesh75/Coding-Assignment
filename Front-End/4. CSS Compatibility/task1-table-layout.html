@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Compatibility - Table Layout Fixed vs Auto (None)</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f8fafc;
+      padding: 24px;
+      color: #1e293b;
+    }
+    table {
+      width: 500px;
+      border-collapse: collapse;
+      margin-bottom: 28px;
+      background: #ffffff;
+    }
+    th, td {
+      border: 1px solid #334155;
+      padding: 10px;
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .table-fixed {
+      table-layout: fixed;
+    }
+    /* Note: In CSS, the default/non-fixed value is "auto" (invalid "none" falls back to "auto") */
+    .table-auto {
+      table-layout: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Task 1: <code>table-layout: fixed</code> vs <code>auto</code> (non-fixed / default)</h1>
+  <p><em>Note:</em> CSS <code>table-layout</code> accepts <code>auto</code> or <code>fixed</code> (if <code>none</code> is written, browsers ignore it and fall back to <code>auto</code>).</p>
+
+  <h2>1. <code>table-layout: fixed</code> (equal/specified column widths regardless of content)</h2>
+  <table class="table-fixed">
+    <thead>
+      <tr>
+        <th style="width: 120px;">ID (120px)</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>101</td>
+        <td>VeryLongUnbrokenWordToDemonstrateFixedLayoutBehavior_1234567890</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. <code>table-layout: auto</code> (column width expands to fit content)</h2>
+  <table class="table-auto">
+    <thead>
+      <tr>
+        <th style="width: 120px;">ID (120px)</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>101</td>
+        <td>VeryLongUnbrokenWordToDemonstrateAutoLayoutBehavior_1234567890</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

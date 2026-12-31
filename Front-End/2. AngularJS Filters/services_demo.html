@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="serviceApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS Services ($location, $timeout, $http, Custom)</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .panel { padding: 0.75rem 1rem; border: 1px solid #ccc; margin-bottom: 1rem; border-radius: 4px; }
+  </style>
+</head>
+<body ng-controller="ServiceCtrl">
+  <h2>AngularJS Built-in &amp; Custom Services</h2>
+
+  <div class="panel">
+    <strong>$location:</strong><br>
+    Absolute URL: <code>{{ absUrl }}</code><br>
+    Protocol: <code>{{ protocol }}</code>
+  </div>
+
+  <div class="panel">
+    <strong>$timeout:</strong><br>
+    Message: <span>{{ delayedMsg }}</span>
+  </div>
+
+  <div class="panel">
+    <strong>Custom Service (<code>MathService</code>):</strong><br>
+    Square of 7: <strong>{{ squared }}</strong>
+  </div>
+
+  <div class="panel">
+    <strong>$http (GET sample):</strong><br>
+    Status: <span>{{ httpStatus }}</span>
+  </div>
+
+  <script>
+    var app = angular.module("serviceApp", []);
+
+    // Custom service
+    app.service("MathService", function () {
+      this.square = function (n) {
+        return n * n;
+      };
+    });
+
+    app.controller("ServiceCtrl", function ($scope, $location, $timeout, $http, MathService) {
+      $scope.absUrl = $location.absUrl();
+      $scope.protocol = $location.protocol();
+
+      $scope.delayedMsg = "Waiting for $timeout (2 seconds)...";
+      $timeout(function () {
+        $scope.delayedMsg = "Updated after 2 seconds via $timeout!";
+      }, 2000);
+
+      $scope.squared = MathService.square(7);
+
+      $scope.httpStatus = "Requesting...";
+      $http.get("https://jsonplaceholder.typicode.com/todos/1").then(
+        function (response) {
+          $scope.httpStatus = "Success (HTTP " + response.status + ") - Title: " + response.data.title;
+        },
+        function (error) {
+          $scope.httpStatus = "Request failed or offline (status: " + error.status + ")";
+        }
+      );
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="mysqlApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch MySQL Data in AngularJS</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; width: 100%; max-width: 650px; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #1e3a8a; color: #fff; }
+    .info { margin-top: 0.5rem; color: #555; font-size: 0.9rem; }
+  </style>
+</head>
+<body ng-controller="StudentsCtrl">
+  <h2>MySQL Data Fetched via <code>$http.get('fetch_students.php')</code></h2>
+  <button ng-click="loadStudents()">Reload from Server</button>
+  <p class="info">{{ statusMessage }}</p>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th></tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="s in students">
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.course }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    var app = angular.module("mysqlApp", []);
+
+    app.controller("StudentsCtrl", function ($scope, $http) {
+      var sampleMysqlRows = [
+        { id: 1, name: "Aarav Sharma", email: "aarav@example.com", course: "Full Stack" },
+        { id: 2, name: "Priya Nair", email: "priya@example.com", course: "MERN Stack" },
+        { id: 3, name: "Rohan Das", email: "rohan@example.com", course: "QA Automation" }
+      ];
+
+      $scope.loadStudents = function () {
+        $http.get("fetch_students.php").then(
+          function (response) {
+            if (Array.isArray(response.data)) {
+              $scope.students = response.data;
+              $scope.statusMessage = "Loaded live data from MySQL via fetch_students.php.";
+            } else {
+              $scope.students = sampleMysqlRows;
+              $scope.statusMessage = "Backend returned non-array; displaying sample MySQL rows.";
+            }
+          },
+          function () {
+            $scope.students = sampleMysqlRows;
+            $scope.statusMessage = "PHP/MySQL server not running locally; displaying sample MySQL rows.";
+          }
+        );
+      };
+
+      $scope.loadStudents();
+    });
+  </script>
+</body>
+</html>

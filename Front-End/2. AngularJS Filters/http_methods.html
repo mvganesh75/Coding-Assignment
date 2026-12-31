@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="httpApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS $http.get() and $http.post()</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; max-width: 720px; }
+    button { padding: 0.5rem 1rem; margin-right: 0.5rem; cursor: pointer; }
+    pre { background: #f4f6f8; padding: 1rem; overflow-x: auto; border-radius: 4px; }
+  </style>
+</head>
+<body ng-controller="HttpCtrl">
+  <h2>$http.get() &amp; $http.post() with .status, .data, .config</h2>
+
+  <button ng-click="runGet()">Send $http.get()</button>
+  <button ng-click="runPost()">Send $http.post()</button>
+
+  <h3>Response Details</h3>
+  <p><strong>Status (<code>response.status</code>):</strong> {{ status }}</p>
+  <p><strong>Data (<code>response.data</code>):</strong></p>
+  <pre>{{ data | json }}</pre>
+  <p><strong>Config (<code>response.config</code>):</strong></p>
+  <pre>{{ config | json }}</pre>
+
+  <script>
+    var app = angular.module("httpApp", []);
+
+    app.controller("HttpCtrl", function ($scope, $http) {
+      function handleResponse(response) {
+        $scope.status = response.status;
+        $scope.data = response.data;
+        $scope.config = {
+          method: response.config.method,
+          url: response.config.url
+        };
+      }
+
+      $scope.runGet = function () {
+        $http.get("https://jsonplaceholder.typicode.com/posts/1").then(handleResponse, handleResponse);
+      };
+
+      $scope.runPost = function () {
+        var payload = { title: "JALA AngularJS", body: "Testing $http.post", userId: 1 };
+        $http.post("https://jsonplaceholder.typicode.com/posts", payload).then(handleResponse, handleResponse);
+      };
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Effects - Position Properties</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #f1f5f9;
+      color: #1e293b;
+      height: 1600px; /* Scrollable page to test fixed & sticky */
+    }
+    .pos-box {
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .static-box {
+      position: static;
+      background: #64748b;
+    }
+    .relative-box {
+      position: relative;
+      top: 10px;
+      left: 24px;
+      background: #2563eb;
+      width: 340px;
+    }
+    .parent-relative {
+      position: relative;
+      height: 160px;
+      background: #e2e8f0;
+      border: 2px dashed #475569;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 24px;
+    }
+    .absolute-box {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: #dc2626;
+    }
+    .sticky-box {
+      position: sticky;
+      top: 12px;
+      background: #0f766e;
+      z-index: 5;
+      margin-top: 24px;
+    }
+    .fixed-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #9333ea;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <h1>Task 3: CSS Position Properties</h1>
+  <p>Scroll down to observe <code>sticky</code> and <code>fixed</code> behavior.</p>
+
+  <div class="pos-box static-box">1. position: static (default document flow)</div>
+  <div class="pos-box relative-box">2. position: relative (offset top: 10px, left: 24px)</div>
+
+  <div class="parent-relative">
+    Parent container with <code>position: relative</code>
+    <div class="pos-box absolute-box">3. position: absolute (bottom: 12px, right: 12px)</div>
+  </div>
+
+  <div class="pos-box sticky-box">4. position: sticky (sticks at top: 12px while scrolling)</div>
+  <div class="pos-box fixed-box">5. position: fixed (pinned to bottom-right viewport)</div>
+</body>
+</html>

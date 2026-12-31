@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Effects - Overflow Scroll</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f8fafc;
+      padding: 24px;
+      color: #1e293b;
+    }
+    .scroll-box {
+      width: 420px;
+      height: 160px;
+      padding: 16px;
+      border: 2px solid #2563eb;
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: scroll; /* Always shows scrollbars to handle overflow */
+    }
+  </style>
+</head>
+<body>
+  <h1>Task 4: Handling Overflow Using <code>overflow: scroll</code></h1>
+  <div class="scroll-box">
+    <p><strong>Scrollable Container (420px &times; 160px):</strong></p>
+    <p>Line 1: When content exceeds the fixed dimensions of a container, CSS <code>overflow: scroll</code> adds scrollbars so users can view all content without breaking the layout.</p>
+    <p>Line 2: Additional paragraph content to force vertical overflow.</p>
+    <p>Line 3: Additional paragraph content to force vertical overflow.</p>
+    <p style="white-space: nowrap;">Line 4: Very long single line of text with white-space: nowrap to demonstrate horizontal scrolling as well.</p>
+  </div>
+</body>
+</html>

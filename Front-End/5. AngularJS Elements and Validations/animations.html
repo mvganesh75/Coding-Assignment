@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="animApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS Animations with ng-show &amp; ng-hide</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-animate.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; max-width: 560px; }
+    .panel {
+      padding: 1rem;
+      margin-top: 1rem;
+      background: #ebf8ff;
+      border: 1px solid #3182ce;
+      border-radius: 4px;
+      transition: all 0.4s ease;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .panel.ng-hide {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    .panel.ng-hide-add,
+    .panel.ng-hide-remove {
+      transition: all 0.4s ease;
+    }
+  </style>
+</head>
+<body ng-controller="AnimCtrl">
+  <h2>Animations on <code>ng-show</code> &amp; <code>ng-hide</code></h2>
+
+  <label>
+    <input type="checkbox" ng-model="showPanel"> Toggle Animated Panels
+  </label>
+
+  <div class="panel" ng-show="showPanel">
+    <strong>ng-show Panel:</strong> Smoothly fades and slides in/out using <code>ngAnimate</code>!
+  </div>
+
+  <div class="panel" ng-hide="showPanel" style="background:#fefcbf; border-color:#d69e2e;">
+    <strong>ng-hide Panel:</strong> Appears when the checkbox is unchecked.
+  </div>
+
+  <script>
+    angular.module("animApp", ["ngAnimate"]).controller("AnimCtrl", function ($scope) {
+      $scope.showPanel = true;
+    });
+  </script>
+</body>
+</html>

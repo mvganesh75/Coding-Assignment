@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="eventsApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS ng-click, ng-mousemove, and $event</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .track-area {
+      width: 360px;
+      height: 160px;
+      border: 2px dashed #3b82f6;
+      background: #eff6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem 0;
+      user-select: none;
+    }
+    button { padding: 0.5rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body ng-controller="EventsCtrl">
+  <h2>AngularJS Events: <code>ng-click</code>, <code>ng-mousemove</code> &amp; <code>$event</code></h2>
+
+  <button ng-click="handleClick($event)">Click Me</button>
+  <p>Click Count: <strong>{{ clickCount }}</strong> | Last Event Type: <code>{{ lastEventType }}</code></p>
+
+  <div class="track-area" ng-mousemove="trackMouse($event)">
+    Move your mouse inside this box
+  </div>
+  <p>Mouse Coordinates: <strong>X = {{ mouseX }}, Y = {{ mouseY }}</strong></p>
+
+  <script>
+    angular.module("eventsApp", []).controller("EventsCtrl", function ($scope) {
+      $scope.clickCount = 0;
+      $scope.lastEventType = "none";
+      $scope.mouseX = 0;
+      $scope.mouseY = 0;
+
+      $scope.handleClick = function ($event) {
+        $scope.clickCount += 1;
+        $scope.lastEventType = $event.type + " on <" + $event.target.tagName.toLowerCase() + ">";
+      };
+
+      $scope.trackMouse = function ($event) {
+        $scope.mouseX = $event.offsetX;
+        $scope.mouseY = $event.offsetY;
+      };
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="domApp">
+<head>
+  <meta charset="UTF-8">
+  <title>ng-show, ng-hide, and ng-disabled</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; max-width: 600px; }
+    .box { padding: 0.75rem 1rem; margin: 0.75rem 0; border-radius: 4px; }
+    .show-box { background: #e6fffa; border: 1px solid #319795; }
+    .hide-box { background: #fff5f5; border: 1px solid #e53e3e; }
+    button { padding: 0.5rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body ng-controller="DomCtrl">
+  <h2>DOM Directives: <code>ng-show</code>, <code>ng-hide</code>, <code>ng-disabled</code></h2>
+
+  <label>
+    <input type="checkbox" ng-model="isVisible"> Show Details
+  </label>
+
+  <div class="box show-box" ng-show="isVisible">
+    Visible when <code>isVisible</code> is <strong>true</strong> (<code>ng-show</code>).
+  </div>
+
+  <div class="box hide-box" ng-hide="isVisible">
+    Visible when <code>isVisible</code> is <strong>false</strong> (<code>ng-hide</code>).
+  </div>
+
+  <hr>
+  <label>
+    <input type="checkbox" ng-model="acceptedTerms"> I accept the terms and conditions
+  </label><br><br>
+  <button ng-disabled="!acceptedTerms" ng-click="submitted = true">Submit</button>
+  <p ng-show="submitted">Form submitted successfully!</p>
+
+  <script>
+    angular.module("domApp", []).controller("DomCtrl", function ($scope) {
+      $scope.isVisible = true;
+      $scope.acceptedTerms = false;
+      $scope.submitted = false;
+    });
+  </script>
+</body>
+</html>

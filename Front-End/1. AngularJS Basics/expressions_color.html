@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" ng-app>
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS Expressions &amp; Dynamic Background</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    input { padding: 0.5rem; width: 240px; border: 1px solid #888; }
+  </style>
+</head>
+<body>
+  <h2>AngularJS Expressions <code>{{ }}</code></h2>
+  <p>5 + 10 = {{ 5 + 10 }}</p>
+  <p>Greeting: {{ "Hello, " + "AngularJS!" }}</p>
+
+  <h3>Change Text Box Background Color</h3>
+  <label for="colorBox">Enter a CSS color (e.g., lightblue, yellow, #d1f2eb):</label><br><br>
+  <input id="colorBox" type="text" ng-model="bgColor" style="background-color: {{ bgColor }};" placeholder="Type a color name or hex">
+  <p>Current Color Value: <strong>{{ bgColor }}</strong></p>
+</body>
+</html>

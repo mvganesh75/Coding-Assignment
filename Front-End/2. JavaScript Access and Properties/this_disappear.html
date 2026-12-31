@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hide Button Using 'this'</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    button { padding: 0.6rem 1.2rem; margin-right: 0.5rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Click any button to make it disappear using <code>this</code></h2>
+  <button onclick="disappear(this)">Button 1</button>
+  <button onclick="disappear(this)">Button 2</button>
+  <button onclick="this.style.display='none'">Button 3 (inline this)</button>
+
+  <script>
+    function disappear(element) {
+      element.style.display = "none";
+    }
+  </script>
+</body>
+</html>

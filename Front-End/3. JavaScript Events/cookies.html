@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Cookies Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; max-width: 560px; }
+    input, button { padding: 0.45rem 0.8rem; margin: 0.25rem 0; }
+    .status { margin-top: 1rem; padding: 0.75rem; background: #f4f6f8; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h2>Set, Get, and Check Cookie</h2>
+  <div>
+    <input type="text" id="cookieVal" placeholder="Enter username for cookie">
+    <button onclick="saveUserCookie()">Set Cookie</button>
+    <button onclick="checkCookie()">Check Cookie</button>
+  </div>
+  <div class="status" id="cookieStatus">Click a button to test cookies.</div>
+
+  <script>
+    function setCookie(cname, cvalue, exdays) {
+      const d = new Date();
+      d.setTime(d.getTime() + exdays * 24 * 60 * 60 * 1000);
+      const expires = "expires=" + d.toUTCString();
+      document.cookie = cname + "=" + encodeURIComponent(cvalue) + ";" + expires + ";path=/";
+    }
+
+    function getCookie(cname) {
+      const name = cname + "=";
+      const decodedCookie = decodeURIComponent(document.cookie);
+      const parts = decodedCookie.split(";");
+      for (let i = 0; i < parts.length; i++) {
+        const c = parts[i].trim();
+        if (c.indexOf(name) === 0) {
+          return c.substring(name.length, c.length);
+        }
+      }
+      return "";
+    }
+
+    function checkCookie() {
+      const user = getCookie("username");
+      const statusEl = document.getElementById("cookieStatus");
+      if (user !== "") {
+        statusEl.textContent = "Welcome back, " + user + "! (Cookie found)";
+      } else {
+        statusEl.textContent = "No 'username' cookie found. Enter a name and click Set Cookie.";
+      }
+    }
+
+    function saveUserCookie() {
+      const val = document.getElementById("cookieVal").value.trim();
+      if (!val) {
+        document.getElementById("cookieStatus").textContent = "Please enter a value first.";
+        return;
+      }
+      setCookie("username", val, 7);
+      checkCookie();
+    }
+
+    checkCookie();
+  </script>
+</body>
+</html>

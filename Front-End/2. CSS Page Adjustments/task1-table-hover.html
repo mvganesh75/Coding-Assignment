@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Page Adjustments - Table Hover Changes Page Color</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 32px;
+      background-color: #f8fafc;
+      color: #0f172a;
+      transition: background-color 0.35s ease;
+    }
+
+    /* Modern pure CSS :has() selector: changes page color when table is hovered */
+    body:has(table:hover) {
+      background-color: #dbeafe;
+    }
+
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 3px solid #000000; /* Black border */
+      margin-top: 16px;
+    }
+
+    th, td {
+      border: 2px solid #000000; /* Black cell borders */
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    table:hover {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Task 1: Table with Black Border &amp; Page Hover Color Change</h1>
+    <p>Hover your mouse over the table below to change the entire page's background color.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Track</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>HTML5 &amp; CSS3</td>
+          <td>Front-End</td>
+          <td>Active</td>
+        </tr>
+        <tr>
+          <td>JavaScript</td>
+          <td>Front-End</td>
+          <td>Upcoming</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

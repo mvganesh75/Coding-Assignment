@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML5 Semantic Elements - Semantics.html</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 20px 28px;
+    }
+    hgroup h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    hgroup p {
+      margin: 4px 0 0;
+      color: #94a3b8;
+    }
+    nav {
+      background: #1e293b;
+      padding: 10px 28px;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-right: 18px;
+      font-weight: 600;
+    }
+    nav a:hover {
+      color: #38bdf8;
+    }
+    .layout {
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+    section, article, aside {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    section {
+      margin-bottom: 20px;
+    }
+    figure {
+      margin: 16px 0;
+      text-align: center;
+    }
+    figcaption {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    mark {
+      background-color: #fef08a;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    aside {
+      height: fit-content;
+      border-left: 4px solid #2563eb;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 16px;
+      margin-top: 24px;
+    }
+    @media (max-width: 720px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <hgroup>
+      <h1>HTML5 Semantic Architecture</h1>
+      <p>Accessible, meaningful, and SEO-friendly web structure</p>
+    </hgroup>
+  </header>
+
+  <nav aria-label="Primary Navigation">
+    <a href="#overview">Overview</a>
+    <a href="#featured">Featured Article</a>
+    <a href="#related">Sidebar</a>
+  </nav>
+
+  <main class="layout">
+    <div>
+      <section id="overview">
+        <h2>Section: Why Semantic HTML5 Matters</h2>
+        <p>
+          Published on <time datetime="2026-12-24">December 24, 2026</time>.
+          Semantic tags like <mark>&lt;article&gt;</mark>, <mark>&lt;section&gt;</mark>, and <mark>&lt;nav&gt;</mark>
+          give assistive technologies and search engines clear landmarks.
+        </p>
+      </section>
+
+      <article id="featured">
+        <h2>Article: Figure &amp; Figcaption</h2>
+        <p>Below is a self-contained diagram wrapped in <code>&lt;figure&gt;</code> with a <code>&lt;figcaption&gt;</code>:</p>
+        <figure>
+          <img
+            alt="Semantic Page Layout Diagram"
+            style="max-width: 100%; border-radius: 8px;"
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='180' viewBox='0 0 520 180'><rect width='520' height='180' fill='%23f1f5f9' rx='8'/><rect x='20' y='15' width='480' height='30' fill='%230f172a' rx='4'/><text x='260' y='35' fill='white' text-anchor='middle' font-size='13' font-family='sans-serif'>&lt;header&gt; &amp; &lt;nav&gt;</text><rect x='20' y='55' width='310' height='75' fill='%232563eb' rx='4'/><text x='175' y='97' fill='white' text-anchor='middle' font-size='13' font-family='sans-serif'>&lt;section&gt; / &lt;article&gt;</text><rect x='340' y='55' width='160' height='75' fill='%230f766e' rx='4'/><text x='420' y='97' fill='white' text-anchor='middle' font-size='13' font-family='sans-serif'>&lt;aside&gt;</text><rect x='20' y='140' width='480' height='25' fill='%23334155' rx='4'/><text x='260' y='157' fill='white' text-anchor='middle' font-size='12' font-family='sans-serif'>&lt;footer&gt;</text></svg>"
+          />
+          <figcaption>Figure 1: Standard HTML5 semantic page layout regions.</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <aside id="related">
+      <h3>Aside: Quick Tag Checklist</h3>
+      <ul>
+        <li>&lt;header&gt; &amp; &lt;hgroup&gt;</li>
+        <li>&lt;nav&gt;</li>
+        <li>&lt;section&gt; &amp; &lt;article&gt;</li>
+        <li>&lt;figure&gt; &amp; &lt;figcaption&gt;</li>
+        <li>&lt;mark&gt; &amp; &lt;time&gt;</li>
+        <li>&lt;aside&gt; &amp; &lt;footer&gt;</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; <time datetime="2026">2026</time> JALA Academy Front-End Assessment</p>
+  </footer>
+</body>
+</html>

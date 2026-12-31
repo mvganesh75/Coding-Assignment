@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Effects - Animations &amp; Pagination</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f8fafc;
+      padding: 28px;
+      color: #1e293b;
+    }
+    .card {
+      max-width: 820px;
+      margin: 0 auto 24px;
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    @keyframes slideAndPulse {
+      0% { transform: translateX(0); background-color: #2563eb; }
+      50% { transform: translateX(180px); background-color: #0f766e; }
+      100% { transform: translateX(0); background-color: #2563eb; }
+    }
+
+    .animated-box {
+      width: 140px;
+      height: 60px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-weight: 600;
+      animation-name: slideAndPulse;
+      animation-duration: 3s;
+      animation-iteration-count: infinite;
+      animation-delay: 0.5s;
+    }
+
+    /* Pagination WITH spaces */
+    .pagination-spaced {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pagination-spaced a {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #1e293b;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .pagination-spaced a:hover {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .pagination-spaced a.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Pagination WITHOUT spaces */
+    .pagination-compact {
+      display: inline-flex;
+      margin-top: 10px;
+    }
+    .pagination-compact a {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      margin-left: -1px; /* Collapse double borders, no spaces */
+      text-decoration: none;
+      color: #1e293b;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .pagination-compact a:first-child {
+      margin-left: 0;
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+    }
+    .pagination-compact a:last-child {
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+    .pagination-compact a:hover {
+      background-color: #0f766e;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Task 2: CSS Animations &amp; Hoverable Pagination</h1>
+    <h2>1. CSS Animation (<code>name</code>, <code>duration</code>, <code>iteration-count</code>, <code>delay</code>)</h2>
+    <div class="animated-box">Animated</div>
+  </div>
+
+  <div class="card">
+    <h2>2. Hoverable Pagination (With Spaces)</h2>
+    <div class="pagination-spaced">
+      <a href="#p1">&laquo;</a>
+      <a href="#p1" class="active">1</a>
+      <a href="#p2">2</a>
+      <a href="#p3">3</a>
+      <a href="#p4">4</a>
+      <a href="#p4">&raquo;</a>
+    </div>
+
+    <h2 style="margin-top: 24px;">3. Hoverable Pagination (Without Spaces)</h2>
+    <div class="pagination-compact">
+      <a href="#c1">&laquo;</a>
+      <a href="#c1">1</a>
+      <a href="#c2">2</a>
+      <a href="#c3">3</a>
+      <a href="#c4">4</a>
+      <a href="#c4">&raquo;</a>
+    </div>
+  </div>
+</body>
+</html>

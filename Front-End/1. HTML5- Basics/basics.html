@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML5 Basics - JALA Academy Assessment</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --accent: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .nav-bar {
+      background: #0f172a;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-bar a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-right: 18px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Pseudo-classes */
+    .nav-bar a:hover {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-bar a:focus {
+      outline: 2px solid #38bdf8;
+      outline-offset: 2px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Pseudo-elements */
+    h1::after {
+      content: " (HTML5)";
+      color: var(--primary);
+      font-size: 0.7em;
+    }
+
+    .lead::first-line {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    ::selection {
+      background-color: #fde047;
+      color: #0f172a;
+    }
+
+    .highlight-span {
+      background-color: #dbeafe;
+      color: #1e40af;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    blockquote {
+      border-left: 4px solid var(--primary);
+      margin: 16px 0;
+      padding: 10px 16px;
+      background-color: #eff6ff;
+      font-style: italic;
+    }
+
+    blockquote::before {
+      content: "“";
+      font-size: 1.5em;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    ul.feature-list li:first-child {
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    ul.feature-list li:nth-child(even) {
+      background-color: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .input-group {
+      margin-top: 12px;
+    }
+
+    input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      margin-left: 8px;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+    }
+
+    img.demo-img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- In-page Navigation -->
+  <div class="nav-bar" id="top">
+    <a href="#intro">Introduction</a>
+    <a href="#tags">Core Tags</a>
+    <a href="#media">Image &amp; Form Label</a>
+    <a href="#pseudo">Pseudo-Classes &amp; Elements</a>
+  </div>
+
+  <div class="container">
+    <div class="card" id="intro">
+      <h1>HTML5 Basics</h1>
+      <p class="lead">
+        This page demonstrates fundamental HTML5 tags, internal page navigation, and CSS pseudo-classes and pseudo-elements.
+        Notice how the first line of this paragraph is styled using <code>::first-line</code>.
+      </p>
+      <p>
+        We can format text using <b>bold text (&lt;b&gt;)</b> and <i>italic text (&lt;i&gt;)</i>,
+        or highlight inline content using a <span class="highlight-span">&lt;span&gt; element</span> inside a &lt;div&gt; block.
+      </p>
+      <blockquote>
+        "Learning HTML5 is the foundation of building accessible, structured, and modern web applications."
+      </blockquote>
+      <hr />
+      <p>Visit <a href="#pseudo">the Pseudo-Classes section</a> below or <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">MDN HTML Docs</a>.</p>
+    </div>
+
+    <div class="card" id="tags">
+      <h2>Unordered List &amp; List Items</h2>
+      <ul class="feature-list">
+        <li>&lt;html&gt;, &lt;head&gt;, &lt;title&gt;, &lt;body&gt; — Document skeleton</li>
+        <li>&lt;h1&gt;–&lt;h6&gt;, &lt;p&gt;, &lt;b&gt;, &lt;i&gt; — Text structure &amp; formatting</li>
+        <li>&lt;a&gt;, &lt;ul&gt;, &lt;li&gt; — Links and lists</li>
+        <li>&lt;div&gt;, &lt;span&gt;, &lt;hr&gt;, &lt;blockquote&gt; — Containers, dividers, and quotes</li>
+      </ul>
+    </div>
+
+    <div class="card" id="media">
+      <h2>Image &amp; Label Example</h2>
+      <div class="input-group">
+        <label for="username">Student Name (&lt;label&gt;):</label>
+        <input type="text" id="username" placeholder="Click label to focus input" />
+      </div>
+      <p>Below is an &lt;img&gt; tag using a self-contained inline SVG data URI:</p>
+      <img
+        class="demo-img"
+        alt="HTML5 Basics Banner"
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='160' viewBox='0 0 640 160'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%231d4ed8'/><stop offset='100%25' stop-color='%230f766e'/></linearGradient></defs><rect width='640' height='160' rx='10' fill='url(%23g)'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Segoe UI, sans-serif' font-size='28' font-weight='bold'>HTML5 Basics Demo Image</text></svg>"
+      />
+    </div>
+
+    <div class="card" id="pseudo">
+      <h2>Pseudo-Classes &amp; Pseudo-Elements</h2>
+      <p>
+        <b>Pseudo-classes</b> style elements based on state (e.g., <code>:hover</code> on nav links, <code>:focus</code> on the text input, <code>:first-child</code> and <code>:nth-child(even)</code> on list items).
+      </p>
+      <p>
+        <b>Pseudo-elements</b> style specific parts of an element (e.g., <code>::after</code> on the main heading, <code>::before</code> on the blockquote, <code>::first-line</code> on the lead paragraph, and <code>::selection</code> when you highlight text).
+      </p>
+      <p><a href="#top">Back to Top &uarr;</a></p>
+    </div>
+  </div>
+</body>
+</html>

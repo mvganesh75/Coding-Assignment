@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="filterApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS Built-in &amp; Custom Filters</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    td, th { border: 1px solid #ccc; padding: 0.5rem 0.9rem; text-align: left; }
+  </style>
+</head>
+<body ng-controller="FilterCtrl">
+  <h2>AngularJS Filters</h2>
+
+  <table>
+    <tr><th>Filter</th><th>Original</th><th>Filtered Output</th></tr>
+    <tr><td><code>uppercase</code></td><td>{{ fullName }}</td><td>{{ fullName | uppercase }}</td></tr>
+    <tr><td><code>lowercase</code></td><td>{{ fullName }}</td><td>{{ fullName | lowercase }}</td></tr>
+    <tr><td><code>date</code></td><td>{{ today }}</td><td>{{ today | date:'fullDate' }}</td></tr>
+    <tr><td><code>number</code></td><td>{{ score }}</td><td>{{ score | number:2 }}</td></tr>
+    <tr><td><code>currency</code></td><td>{{ fee }}</td><td>{{ fee | currency:'INR ' }}</td></tr>
+    <tr><td>Custom (<code>reverseText</code>)</td><td>{{ fullName }}</td><td>{{ fullName | reverseText }}</td></tr>
+  </table>
+
+  <script>
+    var app = angular.module("filterApp", []);
+
+    app.filter("reverseText", function () {
+      return function (input) {
+        if (!input) return "";
+        return String(input).split("").reverse().join("");
+      };
+    });
+
+    app.controller("FilterCtrl", function ($scope) {
+      $scope.fullName = "JALA Academy";
+      $scope.today = new Date();
+      $scope.score = 98.4567;
+      $scope.fee = 15000;
+    });
+  </script>
+</body>
+</html>

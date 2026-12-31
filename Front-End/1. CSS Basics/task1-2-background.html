@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Basics - Comments &amp; Fixed Background Image</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Page background color and non-scrolling (fixed) background image */
+    body {
+      background-color: #0f172a;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><circle cx='200' cy='200' r='160' fill='none' stroke='%2338bdf8' stroke-opacity='0.28' stroke-width='12'/><circle cx='200' cy='200' r='100' fill='none' stroke='%23818cf8' stroke-opacity='0.3' stroke-width='8'/><text x='200' y='205' text-anchor='middle' fill='%2338bdf8' fill-opacity='0.35' font-family='sans-serif' font-size='22'>FIXED BG</text></svg>");
+      background-attachment: fixed; /* Image does not scroll with page */
+      background-size: 320px 320px; /* Explicit background-size */
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .spacer {
+      height: 750px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e2e8f0;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Tasks 1 &amp; 2: CSS Comments &amp; Fixed Background Image</h1>
+    <p>
+      This page uses CSS comments (<code>/* ... */</code>), sets a dark slate <code>background-color</code>,
+      applies a centered SVG <code>background-image</code> with <code>background-attachment: fixed</code>,
+      and sets <code>background-size: 320px 320px</code>.
+    </p>
+    <p>Scroll down to verify that the background image stays fixed in place.</p>
+  </div>
+  <div class="spacer">
+    Scroll up and down — notice the background graphic remains stationary!
+  </div>
+</body>
+</html>

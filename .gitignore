@@ -1,0 +1,17 @@
+# Ignore the separate Selenium-Assignment repo and archive
+Selenium/
+Selenium.zip
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Java compiled output
+*.class
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

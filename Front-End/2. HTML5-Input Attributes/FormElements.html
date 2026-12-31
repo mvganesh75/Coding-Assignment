@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML5 Input Attributes &amp; Restrictions - FormElements</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    h1, h2 {
+      color: #0f172a;
+      margin-top: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="month"],
+    input[type="week"],
+    input[type="email"] {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    input:disabled {
+      background-color: #e2e8f0;
+      cursor: not-allowed;
+    }
+    input:read-only {
+      background-color: #f8fafc;
+      color: #475569;
+    }
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input[type="submit"],
+    input[type="reset"],
+    input[type="button"] {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    input[type="submit"] {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    input[type="reset"] {
+      background: #64748b;
+      color: #ffffff;
+    }
+    input[type="button"] {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .target-links a {
+      display: inline-block;
+      margin-right: 14px;
+      padding: 8px 12px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .target-links a:hover {
+      background: #dbeafe;
+    }
+    iframe {
+      width: 100%;
+      height: 150px;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    marquee {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>HTML5 Input Types, Attributes &amp; Restrictions</h1>
+      <marquee behavior="scroll" direction="left">
+        Welcome to HTML5 Form Elements Demo — Testing input types, restrictions, target attributes, and iframes!
+      </marquee>
+    </div>
+
+    <!-- Task 1, 2 & 3: Classic inputs, HTML5 inputs, and Restrictions -->
+    <form class="card" action="#submitted" method="get" onsubmit="event.preventDefault(); document.getElementById('form-status').textContent = 'Form validated & submitted successfully!';">
+      <h2>1, 2 &amp; 3. Form Inputs &amp; Restrictions</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="txt-name">Text (required, maxlength="20", size="22")</label>
+          <input type="text" id="txt-name" name="username" required maxlength="20" size="22" placeholder="Enter up to 20 chars" />
+        </div>
+
+        <div class="field">
+          <label for="pwd">Password (required, maxlength="16")</label>
+          <input type="password" id="pwd" name="password" required maxlength="16" placeholder="Password" />
+        </div>
+
+        <div class="field">
+          <label for="email-in">HTML5 Email (required)</label>
+          <input type="email" id="email-in" name="email" required placeholder="user@example.com" />
+        </div>
+
+        <div class="field">
+          <label for="num-in">HTML5 Number (min="1", max="100", value="10")</label>
+          <input type="number" id="num-in" name="quantity" min="1" max="100" value="10" />
+        </div>
+
+        <div class="field">
+          <label for="range-in">HTML5 Range (min="0", max="50", value="25")</label>
+          <input type="range" id="range-in" name="volume" min="0" max="50" value="25" />
+        </div>
+
+        <div class="field">
+          <label for="color-in">HTML5 Color (value="#2563eb")</label>
+          <input type="color" id="color-in" name="favcolor" value="#2563eb" />
+        </div>
+
+        <div class="field">
+          <label for="date-in">HTML5 Date (min="2020-01-01", max="2030-12-31")</label>
+          <input type="date" id="date-in" name="dob" min="2020-01-01" max="2030-12-31" />
+        </div>
+
+        <div class="field">
+          <label for="time-in">HTML5 Time</label>
+          <input type="time" id="time-in" name="appt" />
+        </div>
+
+        <div class="field">
+          <label for="month-in">HTML5 Month</label>
+          <input type="month" id="month-in" name="startmonth" />
+        </div>
+
+        <div class="field">
+          <label for="week-in">HTML5 Week</label>
+          <input type="week" id="week-in" name="weekpick" />
+        </div>
+
+        <div class="field">
+          <label for="file-in">HTML5 File</label>
+          <input type="file" id="file-in" name="attachment" />
+        </div>
+
+        <div class="field">
+          <label for="ro-in">Readonly Input (readonly, value)</label>
+          <input type="text" id="ro-in" value="Read-only Reference ID" readonly />
+        </div>
+
+        <div class="field">
+          <label for="dis-in">Disabled Input (disabled, value)</label>
+          <input type="text" id="dis-in" value="Disabled Field" disabled />
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <strong>Radio Buttons (Gender):</strong>
+        <label><input type="radio" name="gender" value="male" checked /> Male</label>
+        <label><input type="radio" name="gender" value="female" /> Female</label>
+        <label><input type="radio" name="gender" value="other" /> Other</label>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <strong>Checkboxes (Skills):</strong>
+        <label><input type="checkbox" name="skill" value="html5" checked /> HTML5</label>
+        <label><input type="checkbox" name="skill" value="css3" /> CSS3</label>
+        <label><input type="checkbox" name="skill" value="js" /> JavaScript</label>
+      </div>
+
+      <div class="actions">
+        <input type="submit" value="Submit Form" />
+        <input type="reset" value="Reset Form" />
+        <input type="button" value="Custom Button" onclick="alert('Custom input type=button clicked!');" />
+      </div>
+      <p id="form-status" style="color: #0f766e; font-weight: 600;"></p>
+    </form>
+
+    <!-- Task 4 & 5: target attribute and iframe -->
+    <div class="card">
+      <h2>4 &amp; 5. Target Attribute &amp; I-Frame</h2>
+      <div class="target-links">
+        <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">target="_blank" (New Tab)</a>
+        <a href="#txt-name" target="_self">target="_self" (Same Frame)</a>
+        <a href="data:text/html,<h3>Loaded inside named iframe via target='previewFrame'!</h3><p>This demonstrates targeting an &lt;iframe&gt;.</p>" target="previewFrame">Load into I-Frame</a>
+      </div>
+
+      <iframe
+        name="previewFrame"
+        title="Self-contained Iframe Preview"
+        srcdoc="<html><body style='font-family:sans-serif;padding:12px;'><h3>Default I-Frame Content</h3><p>Click 'Load into I-Frame' above to target this frame.</p></body></html>"
+      ></iframe>
+    </div>
+  </div>
+</body>
+</html>

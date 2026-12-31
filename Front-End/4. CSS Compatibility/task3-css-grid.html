@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Compatibility - Different Types of CSS Grids</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f8fafc;
+      padding: 24px;
+      color: #1e293b;
+    }
+    .item {
+      background: #2563eb;
+      color: #ffffff;
+      padding: 16px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+    /* 1. Equal fractional columns */
+    .grid-equal {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    /* 2. Asymmetric columns with spanning item */
+    .grid-span {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .span-2 {
+      grid-column: span 2;
+      background: #0f766e;
+    }
+    /* 3. Named Grid Template Areas */
+    .grid-areas {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "sidebar content"
+        "footer footer";
+      grid-template-columns: 200px 1fr;
+      gap: 12px;
+    }
+    .g-header { grid-area: header; background: #0f172a; }
+    .g-sidebar { grid-area: sidebar; background: #7c3aed; }
+    .g-content { grid-area: content; background: #0284c7; }
+    .g-footer { grid-area: footer; background: #334155; }
+  </style>
+</head>
+<body>
+  <h1>Task 3: Different Types of CSS Grids</h1>
+
+  <h2>1. Equal 3-Column Grid (<code>repeat(3, 1fr)</code>)</h2>
+  <div class="grid-equal">
+    <div class="item">Col 1</div>
+    <div class="item">Col 2</div>
+    <div class="item">Col 3</div>
+  </div>
+
+  <h2>2. Asymmetric Grid with <code>grid-column: span 2</code></h2>
+  <div class="grid-span">
+    <div class="item span-2">Spans 2 Columns</div>
+    <div class="item">Col 3</div>
+    <div class="item">Col 1</div>
+    <div class="item">Col 2 (2fr)</div>
+    <div class="item">Col 3</div>
+  </div>
+
+  <h2>3. Layout Grid with <code>grid-template-areas</code></h2>
+  <div class="grid-areas">
+    <div class="item g-header">Header</div>
+    <div class="item g-sidebar">Sidebar</div>
+    <div class="item g-content">Main Content</div>
+    <div class="item g-footer">Footer</div>
+  </div>
+</body>
+</html>

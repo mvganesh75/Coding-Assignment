@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="formElementsApp">
+<head>
+  <meta charset="UTF-8">
+  <title>AngularJS Form Elements</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; max-width: 540px; }
+    .field { margin-bottom: 1rem; }
+    label { display: inline-block; margin-bottom: 0.25rem; font-weight: bold; }
+    pre { background: #f4f6f8; padding: 1rem; border-radius: 4px; }
+  </style>
+</head>
+<body ng-controller="FormElementsCtrl">
+  <h2>AngularJS Form Elements</h2>
+
+  <form>
+    <div class="field">
+      <label for="nameInput">Text Box (Name):</label><br>
+      <input id="nameInput" type="text" ng-model="user.name" placeholder="Enter your name">
+    </div>
+
+    <div class="field">
+      <label for="courseSelect">Select Box (Course):</label><br>
+      <select id="courseSelect" ng-model="user.course" ng-options="c for c in courses">
+        <option value="">-- Select Course --</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>
+        <input type="checkbox" ng-model="user.subscribe"> Subscribe to updates (Checkbox)
+      </label>
+    </div>
+
+    <div class="field">
+      <label>Mode of Study (Radio Buttons):</label><br>
+      <label><input type="radio" ng-model="user.mode" value="Online"> Online</label>
+      <label><input type="radio" ng-model="user.mode" value="Hybrid"> Hybrid</label>
+      <label><input type="radio" ng-model="user.mode" value="Self-Paced"> Self-Paced</label>
+    </div>
+  </form>
+
+  <h3>Live Model Output</h3>
+  <pre>{{ user | json }}</pre>
+
+  <script>
+    angular.module("formElementsApp", []).controller("FormElementsCtrl", function ($scope) {
+      $scope.courses = ["Full Stack", "MERN Stack", "QA Automation", "Cloud & DevOps"];
+      $scope.user = {
+        name: "",
+        course: "Full Stack",
+        subscribe: true,
+        mode: "Online"
+      };
+    });
+  </script>
+</body>
+</html>

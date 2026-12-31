@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Viewport meta tag for responsive scaling -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Compatibility - Viewport, Grid, Media Queries, Image &amp; Video</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+    .responsive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    /* Responsive Image */
+    img.responsive-img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    /* Responsive Video Container (16:9 aspect ratio) */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Media Queries */
+    @media (max-width: 900px) {
+      .responsive-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
+      body {
+        background: #e0f2fe;
+      }
+      .responsive-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Task 5: Viewport, Responsive Grid, Media Queries, Image &amp; Video</h1>
+  <p>Resize the viewport: 3 columns (&gt;900px) &rarr; 2 columns (&le;900px) &rarr; 1 column + light-blue background (&le;600px).</p>
+
+  <div class="responsive-grid">
+    <div class="card">
+      <h2>Responsive Image</h2>
+      <img
+        class="responsive-img"
+        alt="Responsive SVG Graphic"
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='270' viewBox='0 0 480 270'><rect width='480' height='270' fill='%232563eb'/><text x='240' y='140' text-anchor='middle' fill='white' font-family='sans-serif' font-size='22'>width: 100%; height: auto;</text></svg>"
+      />
+    </div>
+
+    <div class="card">
+      <h2>Responsive Video</h2>
+      <div class="video-wrapper">
+        <video controls poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='270'><rect width='480' height='270' fill='%230f172a'/><text x='240' y='135' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif' font-size='20'>Responsive 16:9 Video Element</text></svg>">
+          <source src="" type="video/mp4" />
+          Your browser supports HTML5 video.
+        </video>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Media Query Breakpoints</h2>
+      <ul>
+        <li><code>&gt; 900px</code>: 3-column grid</li>
+        <li><code>&le; 900px</code>: 2-column grid</li>
+        <li><code>&le; 600px</code>: 1-column grid</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

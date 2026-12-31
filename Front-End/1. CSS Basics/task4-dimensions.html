@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Basics - Height &amp; Width in px and %</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .px-box {
+      width: 320px;
+      height: 120px;
+      background: #dbeafe;
+      border: 2px solid #2563eb;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+
+    .percent-parent {
+      width: 100%;
+      height: 220px;
+      background: #e2e8f0;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+
+    .percent-child {
+      width: 65%;
+      height: 70%;
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Task 4: Height &amp; Width in Pixels (px) and Percentages (%)</h1>
+    <div class="px-box">
+      <strong>Fixed Pixel Box:</strong> <code>width: 320px; height: 120px;</code>
+    </div>
+
+    <div class="percent-parent">
+      Parent container (<code>width: 100%; height: 220px;</code>)
+      <div class="percent-child">
+        <strong>Percentage Child Box:</strong> <code>width: 65%; height: 70%;</code>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

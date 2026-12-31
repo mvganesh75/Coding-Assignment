@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sort Fruits Descending</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    button { padding: 0.5rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Fruits List</h2>
+  <p id="fruitsDisplay"></p>
+  <button onclick="sortDescending()">Sort Descending</button>
+
+  <script>
+    const fruits = ["Banana", "Apple", "Mango", "Orange", "Cherry", "Pineapple"];
+
+    function renderFruits() {
+      document.getElementById("fruitsDisplay").textContent = fruits.join(", ");
+    }
+
+    function sortDescending() {
+      fruits.sort().reverse();
+      renderFruits();
+    }
+
+    renderFruits();
+  </script>
+</body>
+</html>
